@@ -17,13 +17,13 @@ DMRVN 노드가 내려받아 실행할 방법론 소스와 검증된 WASM 패키
 | 방법론 | JSON 입력 예 | JSON 출력 예 | 의미 |
 |---|---|---|---|
 | PET 2003/v3 | `{"petBottleCount":3}` | `{"estimated_co2e":{"value":"60","unit":"gCO2e","scale":0}}` | 통합 시험용 계수이며 실제 재활용이나 공식 감축량 증명이 아님 |
-| 텀블러 2001/v6 | 검증된 총량 `{"waterIntakeMl":850}` | `{"avoided_pet_co2e":{"value":"20","unit":"gCO2e","scale":0}}` | 최신 ACTIVE Registry 버전. 기기 이벤트는 별도 Evidence 검증 입력 |
+| 텀블러 2001/v7 | 인증서, 요청 수량 및 서명된 기기 이벤트 | `verdict`와 감축량 객체 | 기기 서명과 수량 검증을 포함한 시험용 방법론 |
 | 태양광 2004/v2 | 측정 배열, 배출계수, 프로젝트 배출량 | 기준선·프로젝트 배출량·순감축량 객체와 측정 건수 | JSON 입출력 통합 시험용이며 승인된 탄소 방법론이 아님 |
 
 | 샘플 | 입력 | 검증 | 결과 |
 |---|---|---|---|
 | PET 1003 / 2003/v3 | `petBottleCount=3` (1..100000) | JSON Schema 입력 검증: 파트너 신고 입력 | `estimated_co2e=60 gCO2e` |
-| 텀블러 1001 / 2001/v6 | 서명 기기 이벤트 (`items`), WASM 입력은 검증 합계 850 mL | 기기 서명·정책 검증 + JSON ABI v2 | `avoided_pet_co2e=20 gCO2e` |
+| 텀블러 1001 / 2001/v7 | 인증서, 요청 수량 및 서명 기기 이벤트 (`items`) | WASM 기기 서명·수량 검증 + JSON ABI v2 | `verdict` 및 `avoided_pet_co2e` |
 | 태양광 1004 / 2004/v2 | 발전량 측정 2건과 시험용 배출값 | JSON Schema 입력 검증 + JSON ABI v2 | 기준선 `450.1125`, 순감축량 `440.1125` tCO2e 시험 객체 |
 
 PET는 시험용 `count × 20`이며 공식 탄소크레딧 인증이나 실제 폐기·재활용을 증명하지 않습니다. 텀블러의 현재 최신 ACTIVE 버전은 검증된 500 mL당 20 gCO2e를 계산합니다. 이전 방법론 버전의 WASM·manifest·정책 파일은 이미 고정된 Claim을 처리할 수 있도록 보존하지만, 이 요약 및 자동 생성 카탈로그에는 방법론별 최신 ACTIVE 버전 하나만 표시합니다.
@@ -33,21 +33,20 @@ GitHub 빌드 성공만으로 Registry 승인을 뜻하지 않습니다. README 
 ## 검증된 빌드
 
 <!-- builds:start -->
-검증 시각: 2026-11-25T00:49:41.288Z (UTC)
-소스 커밋: `96196c41ec2f53feca02c3a5b5a412ce1478340f` · Node v22.23.5
-[GitHub Actions 실행 기록](https://github.com/RecycleFarm/dmrvn-methodologies/actions/runs/45520850331)
+검증 시각: 2026-11-30T07:52:33.903Z (UTC)
+소스 커밋: `96196c41ec2f53feca02c3a5b5a412ce1478340f` · Node v22.22.3
 [기계 판독용 catalog.json](builds/catalog.json)
 
 | 방법론 | 활동 | WASM | manifest | 정책 | 빌드 정보 |
 |---|---|---|---|---|---|
-| 2001/v6 | 1001 | [89574 bytes](builds/tumbler/2001-v6/methodology.wasm) | [JSON](builds/tumbler/2001-v6/manifest.json) | [JSON](builds/tumbler/2001-v6/device-policy.json) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 6 vectors](builds/tumbler/2001-v6/build-info.json) |
-| 2003/v3 | 1003 | [89544 bytes](builds/pet/2003-v3/methodology.wasm) | [JSON](builds/pet/2003-v3/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/pet/2003-v3/build-info.json) |
-| 2004/v2 | 1004 | [108215 bytes](builds/solar/2004-v2/methodology.wasm) | [JSON](builds/solar/2004-v2/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/solar/2004-v2/build-info.json) |
+| 2001/v7 | 1001 | [408232 bytes](builds/tumbler/2001-v7/methodology.wasm) | [JSON](builds/tumbler/2001-v7/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 1 vectors](builds/tumbler/2001-v7/build-info.json) |
+| 2003/v3 | 1003 | [89567 bytes](builds/pet/2003-v3/methodology.wasm) | [JSON](builds/pet/2003-v3/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/pet/2003-v3/build-info.json) |
+| 2004/v2 | 1004 | [108213 bytes](builds/solar/2004-v2/methodology.wasm) | [JSON](builds/solar/2004-v2/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/solar/2004-v2/build-info.json) |
 
-### 2001/v6
+### 2001/v7
 
-- wasmHash: `0xcdc5f448396e488a473fabbb1d3619ad61c86d5cc174d37c4184867d95d8bb54`
-- methodologyHash: `0xbcadab2bf1481e14014c0b089a680c2ad6054459183eb64e9ef62f42978e925d`
+- wasmHash: `0x9e32118ad9015f34c0ea5859e350ad5946c662a064ccdf2c7abea9333b2340ed`
+- methodologyHash: `0x2f64ca501ad7478925e710a85a82744577746307671d37e6b86964f3b9619580`
 
 ### 2003/v3
 

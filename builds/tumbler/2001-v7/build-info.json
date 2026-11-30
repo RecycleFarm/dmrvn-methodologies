@@ -1,0 +1,12 @@
+{
+  "compiler": "rustc",
+  "compilerVersion": "rustc 1.85.1 (4eb161250 2025-03-15)",
+  "cargoVersion": "cargo 1.85.1 (d73d2caf9 2024-12-31)",
+  "toolchain": "1.85.1",
+  "target": "wasm32-unknown-unknown",
+  "crateDirectory": "wasm",
+  "abiVersion": 2,
+  "methodologyHash": "0x2f64ca501ad7478925e710a85a82744577746307671d37e6b86964f3b9619580",
+  "wasmHash": "0x9e32118ad9015f34c0ea5859e350ad5946c662a064ccdf2c7abea9333b2340ed",
+  "vectors": 1
+}
