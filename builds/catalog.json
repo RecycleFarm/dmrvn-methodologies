@@ -1,21 +1,22 @@
 {
-  "builtAt": "2026-11-30T07:52:33.903Z",
-  "sourceCommit": "96196c41ec2f53feca02c3a5b5a412ce1478340f",
-  "nodeVersion": "v22.22.3",
+  "builtAt": "2026-12-01T23:53:25.453Z",
+  "sourceCommit": "458b1b6a18547b6f9c5a424045b9b02a8596409e",
+  "nodeVersion": "v22.23.5",
+  "runUrl": "https://github.com/RecycleFarm/dmrvn-methodologies/actions/runs/46773119235",
   "registryProject": "recyclefarm-test",
   "packages": [
     {
       "methodology": {
         "id": 2001,
-        "version": 7
+        "version": 9
       },
       "activityId": 1001,
-      "path": "builds/tumbler/2001-v7",
-      "wasmBytes": 408232,
-      "wasmHash": "0x9e32118ad9015f34c0ea5859e350ad5946c662a064ccdf2c7abea9333b2340ed",
-      "methodologyHash": "0x2f64ca501ad7478925e710a85a82744577746307671d37e6b86964f3b9619580",
+      "path": "builds/tumbler/2001-v9",
+      "wasmBytes": 408591,
+      "wasmHash": "0xde6865dd2698673fa6c5bdbf7e661b1e8d60ef95f984d9a2286494addcea53b6",
+      "methodologyHash": "0x3dc8ef56106e8344f2e9ef66a3e07820cc87bdcc19ffae5f4ebc7b397fcf4c14",
       "compiler": "rustc rustc 1.85.1 (4eb161250 2025-03-15)",
-      "vectors": 1,
+      "vectors": 3,
       "inputSchema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
@@ -110,9 +111,21 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
         "additionalProperties": false,
+        "required": [
+          "verdict",
+          "outputs"
+        ],
         "properties": {
-          "verdict": {},
-          "outputs": {}
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "VALID",
+              "INVALID"
+            ]
+          },
+          "outputs": {
+            "type": "object"
+          }
         },
         "oneOf": [
           {
@@ -128,29 +141,16 @@
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
-                  "avoided_pet_co2e"
+                  "carbonReducedMgCO2e",
+                  "methodology"
                 ],
                 "properties": {
-                  "avoided_pet_co2e": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "required": [
-                      "value",
-                      "unit",
-                      "scale"
-                    ],
-                    "properties": {
-                      "value": {
-                        "type": "string",
-                        "pattern": "^(0|[1-9][0-9]*)$"
-                      },
-                      "unit": {
-                        "const": "gCO2e"
-                      },
-                      "scale": {
-                        "const": 0
-                      }
-                    }
+                  "carbonReducedMgCO2e": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]*)$"
+                  },
+                  "methodology": {
+                    "type": "object"
                   }
                 }
               }

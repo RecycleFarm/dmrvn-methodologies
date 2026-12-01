@@ -33,20 +33,21 @@ GitHub 빌드 성공만으로 Registry 승인을 뜻하지 않습니다. README 
 ## 검증된 빌드
 
 <!-- builds:start -->
-검증 시각: 2026-11-30T07:52:33.903Z (UTC)
-소스 커밋: `96196c41ec2f53feca02c3a5b5a412ce1478340f` · Node v22.22.3
+검증 시각: 2026-12-01T23:53:25.453Z (UTC)
+소스 커밋: `458b1b6a18547b6f9c5a424045b9b02a8596409e` · Node v22.23.5
+[GitHub Actions 실행 기록](https://github.com/RecycleFarm/dmrvn-methodologies/actions/runs/46773119235)
 [기계 판독용 catalog.json](builds/catalog.json)
 
 | 방법론 | 활동 | WASM | manifest | 정책 | 빌드 정보 |
 |---|---|---|---|---|---|
-| 2001/v7 | 1001 | [408232 bytes](builds/tumbler/2001-v7/methodology.wasm) | [JSON](builds/tumbler/2001-v7/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 1 vectors](builds/tumbler/2001-v7/build-info.json) |
-| 2003/v3 | 1003 | [89567 bytes](builds/pet/2003-v3/methodology.wasm) | [JSON](builds/pet/2003-v3/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/pet/2003-v3/build-info.json) |
-| 2004/v2 | 1004 | [108213 bytes](builds/solar/2004-v2/methodology.wasm) | [JSON](builds/solar/2004-v2/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/solar/2004-v2/build-info.json) |
+| 2001/v9 | 1001 | [408591 bytes](builds/tumbler/2001-v9/methodology.wasm) | [JSON](builds/tumbler/2001-v9/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 3 vectors](builds/tumbler/2001-v9/build-info.json) |
+| 2003/v3 | 1003 | [89544 bytes](builds/pet/2003-v3/methodology.wasm) | [JSON](builds/pet/2003-v3/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/pet/2003-v3/build-info.json) |
+| 2004/v2 | 1004 | [108215 bytes](builds/solar/2004-v2/methodology.wasm) | [JSON](builds/solar/2004-v2/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/solar/2004-v2/build-info.json) |
 
-### 2001/v7
+### 2001/v9
 
-- wasmHash: `0x9e32118ad9015f34c0ea5859e350ad5946c662a064ccdf2c7abea9333b2340ed`
-- methodologyHash: `0x2f64ca501ad7478925e710a85a82744577746307671d37e6b86964f3b9619580`
+- wasmHash: `0xde6865dd2698673fa6c5bdbf7e661b1e8d60ef95f984d9a2286494addcea53b6`
+- methodologyHash: `0x3dc8ef56106e8344f2e9ef66a3e07820cc87bdcc19ffae5f4ebc7b397fcf4c14`
 
 ### 2003/v3
 

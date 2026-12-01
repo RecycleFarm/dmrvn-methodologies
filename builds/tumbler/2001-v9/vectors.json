@@ -1,0 +1,194 @@
+[
+  {
+    "inputs": {
+      "certificateDerBase64": "MIIB9jCCAZygAwIBAgIUFdfn2E18uFgRaG1cMSopMruXqBcwCgYIKoZIzj0EAwIwRjEcMBoGA1UEAwwTQUkgTVJWIFRlc3QgUm9vdCBDQTEZMBcGA1UECgwQUmVjeWNsZUZhcm0gVGVzdDELMAkGA1UEBhMCS1IwHhcNMjYwNDA3MDgzNjMzWhcNMzYwNDA0MDgzNjMzWjA/MRMwEQYDVQQDDApkZXZpY2UtMDAxMRswGQYDVQQKDBJSZWN5Y2xlRmFybSBEZXZpY2UxCzAJBgNVBAYTAktSMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEGXToQWtcmAzVuDCfVCUTWkipZuQPVQeTJNXjTsVjwQdbbQoA5RLN6vMKbGtqfY8afiXL+nifjVn0gERLNd92mKNvMG0wCQYDVR0TBAIwADALBgNVHQ8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwIwHQYDVR0OBBYEFPdT8W+4FuJuqm0/c4a+Wgv3tBzKMB8GA1UdIwQYMBaAFC4WcaKLuovnxBCJtLDbPzqql7BpMAoGCCqGSM49BAMCA0gAMEUCIQDH875hhD6TVxaJPzxaW94PyT+8TqFyZs1QUS6Rqqi99gIgWicRNIKJa8IyFNG+N3ukTci6Jf8tpe38XSvF7h3ILRc=",
+      "requestedAmountsMl": [
+        200,
+        300
+      ],
+      "items": [
+        {
+          "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8",
+          "counter": 100,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea07040f0b3100",
+            "elapsedTick": 1000,
+            "distance": 0
+          },
+          "signatureDerBase64": "MEUCIDiEwDN7dZgl/u0ouolX4XFueIDYBmR56QvocPLL2LpkAiEAtrEv8sQHS2UoNlbgDpJdTMrRT0bi32ysIKwrEgiz1mM="
+        },
+        {
+          "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8",
+          "counter": 101,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea07040f0b3101",
+            "elapsedTick": 1001,
+            "distance": 64
+          },
+          "signatureDerBase64": "MEQCID9he+HA5R9FZQ7Oa0l65uADDbRmfCddX43S9Zhx8uSTAiBRNkgAVwse/j9C2BFUwvzr7hKXtGbOjkdA3/HJhPM6+w=="
+        },
+        {
+          "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8",
+          "counter": 102,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea07040f0b3102",
+            "elapsedTick": 1002,
+            "distance": 0
+          },
+          "signatureDerBase64": "MEUCIQDTWd4HOe5WFuInbbCLU4NwtHrXEph49thTqwCK46fKMgIgFVEgq1qvmwVD+3ISDVUYWdHXgV4wFJxk5VIHxuUM834="
+        },
+        {
+          "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8",
+          "counter": 103,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea07040f0b3103",
+            "elapsedTick": 1003,
+            "distance": 96
+          },
+          "signatureDerBase64": "MEYCIQDljsrgqytHoop1lYIhvmO8zIrHr6zXTJknguXu6/08jAIhAIRrRhwaYXynP1vJrxaUd2qXfhnJsVltK3qLNOlBkTuZ"
+        }
+      ]
+    },
+    "expectedOutputs": {
+      "verdict": "VALID",
+      "outputs": {
+        "carbonReducedMgCO2e": "20000",
+        "methodology": {
+          "verifiedWaterMl": 500
+        }
+      }
+    }
+  },
+  {
+    "inputs": {
+      "certificateDerBase64": "MIIBgzCCASigAwIBAgIRAKH0c3IIVYalE7nldaGGXtIwCgYIKoZIzj0EAwIwHjEcMBoGA1UEAxMTUkYtQUktTVJWLURldmljZS1DQTAgFw0yNjA5MDEwNTM5MTFaGA8zMDI2MDEwMjA1NDAxMVowJDEiMCAGA1UEAxMZUkYtMjAyNjA5MDEtMTQ0MDExLTAwMDAwMTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABDSFzXA1ECjSoAtBEKHQIuW1jTlvC5H+u+BkMOUQxwDlwZ841DZAYGq9L1qlRhocCdDVHgWTt7Bzm6LPexJ5B2ujPzA9MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMB0GA1UdDgQWBBS8HZAKc1m/ATKy5+l5NoNzRtSghjAKBggqhkjOPQQDAgNJADBGAiEAltLQYBrzBrH9ngq2EBmyK3uYc5Z6FqfT4hsAPbI4ik0CIQC5M7i33tV8SWDzavX06lXXwfWy4sS23qHYivXjaPECGA==",
+      "requestedAmountsMl": [
+        200,
+        300
+      ],
+      "items": [
+        {
+          "counter": 21000,
+          "payload": {
+            "timeStamp": "ea070c01022309",
+            "elapsedTick": 21000,
+            "distance": 0
+          },
+          "signatureDerBase64": "MEUCIQDwgqGZvfNdhtmEQEIpCFP4d+qWuFF+GBKS6p6jqth0jgIgLCJn+IAm6Ae7RXCW996VrptwVY8ynN1ivYGU1zrpDaA=",
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "model": "RF-ST-FL-001"
+        },
+        {
+          "counter": 21001,
+          "payload": {
+            "timeStamp": "ea070c0102230a",
+            "elapsedTick": 21001,
+            "distance": 64
+          },
+          "signatureDerBase64": "MEYCIQDLhXAyIGyU73tDdCbgp4rna9RtkvpUiGP23X/KChEWvAIhAJVkt0faC4gXH2KCk4Jn8NF/l/upBD9fn46pQ+tJK0vq",
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "model": "RF-ST-FL-001"
+        },
+        {
+          "counter": 21002,
+          "payload": {
+            "timeStamp": "ea070c0102230b",
+            "elapsedTick": 21002,
+            "distance": 0
+          },
+          "signatureDerBase64": "MEQCIFPgB7dMfWp7jXCM5SurcgTvfUO6eCSjMp2YGF0M7X7VAiBpPfD6EMvH+yJ61zlD0idk2cTxBoXSQLAR9nNtjy6eAA==",
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "model": "RF-ST-FL-001"
+        },
+        {
+          "counter": 21003,
+          "payload": {
+            "timeStamp": "ea070c0102230c",
+            "elapsedTick": 21003,
+            "distance": 96
+          },
+          "signatureDerBase64": "MEQCIH+cEe710CzN2Eec5cptEHig/NgnXDlvbdI6JWdXeTlKAiBUP0++ZX0WJs+arxRzn8bJR0K6kt/7ydDLK3uM1+dHUw==",
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "model": "RF-ST-FL-001"
+        }
+      ]
+    },
+    "expectedOutputs": {
+      "verdict": "VALID",
+      "outputs": {
+        "carbonReducedMgCO2e": "20000",
+        "methodology": {
+          "verifiedWaterMl": 500
+        }
+      }
+    }
+  },
+  {
+    "inputs": {
+      "certificateDerBase64": "MIIBgzCCASigAwIBAgIRAKH0c3IIVYalE7nldaGGXtIwCgYIKoZIzj0EAwIwHjEcMBoGA1UEAxMTUkYtQUktTVJWLURldmljZS1DQTAgFw0yNjA5MDEwNTM5MTFaGA8zMDI2MDEwMjA1NDAxMVowJDEiMCAGA1UEAxMZUkYtMjAyNjA5MDEtMTQ0MDExLTAwMDAwMTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABDSFzXA1ECjSoAtBEKHQIuW1jTlvC5H+u+BkMOUQxwDlwZ841DZAYGq9L1qlRhocCdDVHgWTt7Bzm6LPexJ5B2ujPzA9MAwGA1UdEwEB/wQCMAAwDgYDVR0PAQH/BAQDAgeAMB0GA1UdDgQWBBS8HZAKc1m/ATKy5+l5NoNzRtSghjAKBggqhkjOPQQDAgNJADBGAiEAltLQYBrzBrH9ngq2EBmyK3uYc5Z6FqfT4hsAPbI4ik0CIQC5M7i33tV8SWDzavX06lXXwfWy4sS23qHYivXjaPECGA==",
+      "requestedAmountsMl": [
+        200,
+        300
+      ],
+      "items": [
+        {
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "counter": 22000,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea070c01040807",
+            "elapsedTick": 22000,
+            "distance": 0
+          },
+          "signatureDerBase64": "MEUCIA0iOQ2CFaSL2KzgyxtLjWgEmW49HTS9iGPNZZLIyk/aAiEA127XLjc5YM8j367ahOEDMB3yLkP0xMB/HGpc4nIGAHI="
+        },
+        {
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "counter": 22001,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea070c01040808",
+            "elapsedTick": 22001,
+            "distance": 64
+          },
+          "signatureDerBase64": "MEQCIDFuzNrrwMV6QLyWRI+Os/qYksalejIkcfSQ+dMhhwluAiAVagy6lyj3wKrKppQKapBDssvfjHkwO6sifhE2NfPk4Q=="
+        },
+        {
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "counter": 22002,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea070c01040809",
+            "elapsedTick": 22002,
+            "distance": 0
+          },
+          "signatureDerBase64": "MEYCIQCsUWK1I6ovR1CtPYx/AvnjQL28Q1fU5yUoU1VK7YiblAIhALtaB5f24clSwGDaDdigfhnF81SGshERpNEvkiRzws+j"
+        },
+        {
+          "certHash": "c82b4bcbda5d79d5b5a4a69e5b0738badf91e66d672e33a8a3e2938adbbae698",
+          "counter": 22003,
+          "model": "RF-ST-FL-001",
+          "payload": {
+            "timeStamp": "ea070c0104080a",
+            "elapsedTick": 22003,
+            "distance": 96
+          },
+          "signatureDerBase64": "MEYCIQCvtRCs/sGeFi8td/+9SpqHOAF/Pz3usGc1mOTqqP67uAIhANb3y+QmFZnROPcZwiCWqBLJmV0Dpo9tbv7qXMrgowOH"
+        }
+      ]
+    },
+    "expectedOutputs": {
+      "outputs": {
+        "carbonReducedMgCO2e": "20000",
+        "methodology": {
+          "verifiedWaterMl": 500
+        }
+      },
+      "verdict": "VALID"
+    }
+  }
+]
