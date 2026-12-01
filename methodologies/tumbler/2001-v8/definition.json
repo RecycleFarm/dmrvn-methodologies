@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "activityId": 1001,
+  "methodology": { "id": 2001, "version": 8 },
+  "evidenceSchema": "DMRVN_EVIDENCE_V4",
+  "evidenceValidation": { "kind": "METHODOLOGY_JSON_SCHEMA_V1", "version": 1 },
+  "resultFormat": "DMRVN_CARBON_VERDICT_V1",
+  "replayProtection": {
+    "kind": "JSON_POINTERS_V1",
+    "version": 1,
+    "collections": [{
+      "pointer": "/items",
+      "keys": [
+        {
+          "prefix": "counter",
+          "parts": [
+            { "pointer": "/certHash", "transform": "LOWERCASE" },
+            { "pointer": "/counter", "transform": "STRING" }
+          ]
+        },
+        {
+          "prefix": "fingerprint",
+          "hash": "KECCAK256_JCS",
+          "object": {
+            "certificateHash": { "pointer": "/certHash", "transform": "LOWERCASE" },
+            "model": { "pointer": "/model" },
+            "payload": { "pointer": "/payload" }
+          }
+        }
+      ]
+    }]
+  },
+  "coefficientNotice": "Integration test only: 20 gCO2e per 500 mL PET bottle equivalent. Not a certified carbon-credit factor.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["certificateDerBase64", "requestedAmountsMl", "items"],
+    "properties": {
+      "certificateDerBase64": { "type": "string", "minLength": 1, "maxLength": 100000 },
+      "requestedAmountsMl": { "type": "array", "minItems": 1, "maxItems": 50, "items": { "type": "integer", "minimum": 1, "maximum": 1000000 } },
+      "items": { "type": "array", "minItems": 2, "maxItems": 100, "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["certHash", "counter", "model", "payload", "signatureDerBase64"],
+        "properties": {
+          "certHash": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+          "counter": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+          "model": { "type": "string", "minLength": 1, "maxLength": 30, "pattern": "^[ -~]+$" },
+          "payload": {
+            "type": "object", "additionalProperties": false,
+            "required": ["timeStamp", "elapsedTick", "distance"],
+            "properties": {
+              "timeStamp": { "type": "string", "pattern": "^[0-9a-fA-F]{14}$" },
+              "elapsedTick": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+              "distance": { "type": "integer", "minimum": 0, "maximum": 65535 }
+            }
+          },
+          "signatureDerBase64": { "type": "string", "minLength": 1, "maxLength": 256 }
+        }
+      } }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["verdict", "outputs"],
+    "properties": {
+      "verdict": { "type": "string", "enum": ["VALID", "INVALID"] },
+      "outputs": { "type": "object" }
+    },
+    "oneOf": [
+      { "required": ["verdict", "outputs"], "properties": {
+        "verdict": { "const": "VALID" },
+        "outputs": { "type": "object", "additionalProperties": false,
+          "required": ["carbonReducedMgCO2e", "methodology"],
+          "properties": {
+            "carbonReducedMgCO2e": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+            "methodology": { "type": "object" }
+          }
+        }
+      } },
+      { "required": ["verdict", "outputs"], "properties": {
+        "verdict": { "const": "INVALID" },
+        "outputs": { "type": "object", "maxProperties": 0 }
+      } }
+    ]
+  },
+  "aggregation": "WASM_VERIFIED_TUMBLER_INPUTS_V1",
+  "runtime": { "kind": "JSON_WASM_V2", "abiVersion": 2, "export": "compute" }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "activityId": 1003,
+  "methodology": { "id": 2003, "version": 4 },
+  "evidenceSchema": "DMRVN_EVIDENCE_V4",
+  "evidenceValidation": { "kind": "METHODOLOGY_JSON_SCHEMA_V1", "version": 1 },
+  "coefficientNotice": "Integration test only: 20 gCO2e per partner-declared PET bottle. Does not prove disposal, recycling or certified carbon reduction.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["petBottleCount"],
+    "properties": {
+      "petBottleCount": { "type": "integer", "minimum": 1, "maximum": 100000 }
+    }
+  },
+  "resultFormat": "DMRVN_CARBON_VERDICT_V1",
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["verdict", "outputs"],
+    "properties": {
+      "verdict": { "type": "string", "enum": ["VALID", "INVALID"] },
+      "outputs": { "type": "object" }
+    },
+    "oneOf": [
+      { "required": ["verdict", "outputs"], "properties": {
+        "verdict": { "const": "VALID" },
+        "outputs": { "type": "object", "additionalProperties": false,
+          "required": ["carbonReducedMgCO2e", "methodology"],
+          "properties": {
+            "carbonReducedMgCO2e": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+            "methodology": { "type": "object" }
+          }
+        }
+      } },
+      { "required": ["verdict", "outputs"], "properties": {
+        "verdict": { "const": "INVALID" },
+        "outputs": { "type": "object", "maxProperties": 0 }
+      } }
+    ]
+  },
+  "runtime": { "kind": "JSON_WASM_V2", "abiVersion": 2, "export": "compute" }
+}

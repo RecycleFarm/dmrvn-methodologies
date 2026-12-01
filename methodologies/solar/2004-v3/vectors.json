@@ -1,0 +1,32 @@
+[
+  {
+    "inputs": {
+      "measurements": [{ "generationMwh": "600.10" }, { "generationMwh": "400.15" }],
+      "emissionsFactorTco2ePerMwh": "0.45",
+      "projectEmissionsTco2e": "10"
+    },
+    "expectedOutputs": { "verdict": "VALID", "outputs": {
+      "carbonReducedMgCO2e": "440112500000",
+      "methodology": { "baselineEmissionsScale4": "4501125", "projectEmissionsScale4": "100000", "measurementCount": 2 }
+    } }
+  },
+  {
+    "inputs": {
+      "measurements": [{ "generationMwh": "100.00" }],
+      "emissionsFactorTco2ePerMwh": "0.50",
+      "projectEmissionsTco2e": "2"
+    },
+    "expectedOutputs": { "verdict": "VALID", "outputs": {
+      "carbonReducedMgCO2e": "48000000000",
+      "methodology": { "baselineEmissionsScale4": "500000", "projectEmissionsScale4": "20000", "measurementCount": 1 }
+    } }
+  },
+  {
+    "inputs": {
+      "measurements": [{ "generationMwh": "100.00" }],
+      "emissionsFactorTco2ePerMwh": "0.50",
+      "projectEmissionsTco2e": "100"
+    },
+    "expectedOutputs": { "verdict": "INVALID", "outputs": {} }
+  }
+]

@@ -17,10 +17,24 @@ const packages = [
     ],
   },
   {
+    source: 'pet/2003-v4', identity: { id: 2003, version: 4 },
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/pet/2003-v4',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/pet-2003-v4',
+    ],
+  },
+  {
     source: 'solar/2004-v2', identity: { id: 2004, version: 2 },
     targets: [
       'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/solar/2004-v2',
       'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/solar-2004-v2',
+    ],
+  },
+  {
+    source: 'solar/2004-v3', identity: { id: 2004, version: 3 },
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/solar/2004-v3',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/solar-2004-v3',
     ],
   },
   {
@@ -45,6 +59,27 @@ const packages = [
       'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v6',
     ],
   },
+  {
+    source: 'tumbler/2001-v7', identity: { id: 2001, version: 7 },
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v7',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v7',
+    ],
+  },
+  {
+    source: 'tumbler/2001-v8', identity: { id: 2001, version: 8 },
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v8',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v8',
+    ],
+  },
+  {
+    source: 'tumbler/2001-v9', identity: { id: 2001, version: 9 },
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v9',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v9',
+    ],
+  },
 ];
 
 test('syncs exact verified package bytes to serverless and Attestor fixtures and detects later drift', async t => {
@@ -60,12 +95,12 @@ test('syncs exact verified package bytes to serverless and Attestor fixtures and
     const manifest = {
       methodology: item.identity,
       wasmHash: utils.keccak256(wasm),
-      ...(item.identity.id === 2001 ? { devicePolicyHash: '0xpolicy' } : {}),
+      ...(item.identity.id === 2001 && ![7, 8, 9].includes(item.identity.version) ? { devicePolicyHash: '0xpolicy' } : {}),
     };
     await fs.writeFile(path.join(sourceDirectory, 'manifest.json'), JSON.stringify(manifest));
     await fs.writeFile(path.join(sourceDirectory, 'methodology.wasm'), wasm);
     await fs.writeFile(path.join(sourceDirectory, 'vectors.json'), '[]');
-    if (item.identity.id === 2001) await fs.writeFile(path.join(sourceDirectory, 'device-policy.json'), '{"kind":"test-policy"}');
+    if (item.identity.id === 2001 && ![7, 8, 9].includes(item.identity.version)) await fs.writeFile(path.join(sourceDirectory, 'device-policy.json'), '{"kind":"test-policy"}');
   }
 
   await syncWorkspaceFixtures({ repositoryRoot, workspaceRoot });
@@ -77,6 +112,7 @@ test('syncs exact verified package bytes to serverless and Attestor fixtures and
     syncWorkspaceFixtures({ repositoryRoot, workspaceRoot, check: true }),
     /Fixture drift/,
   );
-  const syncedPolicy = path.join(workspaceRoot, packages[2].targets[0], 'device-policy.json');
+  const policyPackage = packages.find(item => item.identity.id === 2001 && ![7, 8].includes(item.identity.version));
+  const syncedPolicy = path.join(workspaceRoot, policyPackage.targets[0], 'device-policy.json');
   assert.equal(await fs.readFile(syncedPolicy, 'utf8'), '{"kind":"test-policy"}');
 });

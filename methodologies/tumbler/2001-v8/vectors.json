@@ -1,0 +1,18 @@
+[
+  {
+    "inputs": {
+      "certificateDerBase64": "MIIB9jCCAZygAwIBAgIUFdfn2E18uFgRaG1cMSopMruXqBcwCgYIKoZIzj0EAwIwRjEcMBoGA1UEAwwTQUkgTVJWIFRlc3QgUm9vdCBDQTEZMBcGA1UECgwQUmVjeWNsZUZhcm0gVGVzdDELMAkGA1UEBhMCS1IwHhcNMjYwNDA3MDgzNjMzWhcNMzYwNDA0MDgzNjMzWjA/MRMwEQYDVQQDDApkZXZpY2UtMDAxMRswGQYDVQQKDBJSZWN5Y2xlRmFybSBEZXZpY2UxCzAJBgNVBAYTAktSMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEGXToQWtcmAzVuDCfVCUTWkipZuQPVQeTJNXjTsVjwQdbbQoA5RLN6vMKbGtqfY8afiXL+nifjVn0gERLNd92mKNvMG0wCQYDVR0TBAIwADALBgNVHQ8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwIwHQYDVR0OBBYEFPdT8W+4FuJuqm0/c4a+Wgv3tBzKMB8GA1UdIwQYMBaAFC4WcaKLuovnxBCJtLDbPzqql7BpMAoGCCqGSM49BAMCA0gAMEUCIQDH875hhD6TVxaJPzxaW94PyT+8TqFyZs1QUS6Rqqi99gIgWicRNIKJa8IyFNG+N3ukTci6Jf8tpe38XSvF7h3ILRc=",
+      "requestedAmountsMl": [200, 300],
+      "items": [
+        { "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8", "counter": 100, "model": "RF-ST-FL-001", "payload": { "timeStamp": "ea07040f0b3100", "elapsedTick": 1000, "distance": 0 }, "signatureDerBase64": "MEUCIDiEwDN7dZgl/u0ouolX4XFueIDYBmR56QvocPLL2LpkAiEAtrEv8sQHS2UoNlbgDpJdTMrRT0bi32ysIKwrEgiz1mM=" },
+        { "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8", "counter": 101, "model": "RF-ST-FL-001", "payload": { "timeStamp": "ea07040f0b3101", "elapsedTick": 1001, "distance": 64 }, "signatureDerBase64": "MEQCID9he+HA5R9FZQ7Oa0l65uADDbRmfCddX43S9Zhx8uSTAiBRNkgAVwse/j9C2BFUwvzr7hKXtGbOjkdA3/HJhPM6+w==" },
+        { "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8", "counter": 102, "model": "RF-ST-FL-001", "payload": { "timeStamp": "ea07040f0b3102", "elapsedTick": 1002, "distance": 0 }, "signatureDerBase64": "MEUCIQDTWd4HOe5WFuInbbCLU4NwtHrXEph49thTqwCK46fKMgIgFVEgq1qvmwVD+3ISDVUYWdHXgV4wFJxk5VIHxuUM834=" },
+        { "certHash": "0a4e12d71fc1dcd381332e5156a54e40ab27e4498196e279a6210d380cf3c8e8", "counter": 103, "model": "RF-ST-FL-001", "payload": { "timeStamp": "ea07040f0b3103", "elapsedTick": 1003, "distance": 96 }, "signatureDerBase64": "MEYCIQDljsrgqytHoop1lYIhvmO8zIrHr6zXTJknguXu6/08jAIhAIRrRhwaYXynP1vJrxaUd2qXfhnJsVltK3qLNOlBkTuZ" }
+      ]
+    },
+    "expectedOutputs": {
+      "verdict": "VALID",
+      "outputs": { "carbonReducedMgCO2e": "20000", "methodology": { "verifiedWaterMl": 500 } }
+    }
+  }
+]

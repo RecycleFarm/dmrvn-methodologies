@@ -14,11 +14,27 @@ const packages = [
     ],
   },
   {
+    identity: { id: 2003, version: 4 },
+    source: 'pet/2003-v4',
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/pet/2003-v4',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/pet-2003-v4',
+    ],
+  },
+  {
     identity: { id: 2004, version: 2 },
     source: 'solar/2004-v2',
     targets: [
       'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/solar/2004-v2',
       'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/solar-2004-v2',
+    ],
+  },
+  {
+    identity: { id: 2004, version: 3 },
+    source: 'solar/2004-v3',
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/solar/2004-v3',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/solar-2004-v3',
     ],
   },
   {
@@ -44,6 +60,30 @@ const packages = [
     targets: [
       'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v6',
       'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v6',
+    ],
+  },
+  {
+    identity: { id: 2001, version: 7 },
+    source: 'tumbler/2001-v7',
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v7',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v7',
+    ],
+  },
+  {
+    identity: { id: 2001, version: 8 },
+    source: 'tumbler/2001-v8',
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v8',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v8',
+    ],
+  },
+  {
+    identity: { id: 2001, version: 9 },
+    source: 'tumbler/2001-v9',
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v9',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v9',
     ],
   },
 ];

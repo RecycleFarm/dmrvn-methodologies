@@ -1,0 +1,4 @@
+[
+  { "inputs": { "petBottleCount": 3 }, "expectedOutputs": { "verdict": "VALID", "outputs": { "carbonReducedMgCO2e": "60000", "methodology": { "petBottleCount": 3 } } } },
+  { "inputs": { "petBottleCount": 7 }, "expectedOutputs": { "verdict": "VALID", "outputs": { "carbonReducedMgCO2e": "140000", "methodology": { "petBottleCount": 7 } } } }
+]

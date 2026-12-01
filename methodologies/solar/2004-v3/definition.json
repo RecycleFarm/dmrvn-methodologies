@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "activityId": 1004,
+  "methodology": { "id": 2004, "version": 3 },
+  "evidenceSchema": "DMRVN_EVIDENCE_V4",
+  "evidenceValidation": { "kind": "METHODOLOGY_JSON_SCHEMA_V1", "version": 1 },
+  "resultFormat": "DMRVN_CARBON_VERDICT_V1",
+  "coefficientNotice": "Integration test only. This is not an approved solar carbon methodology or credit calculation.",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["measurements", "emissionsFactorTco2ePerMwh", "projectEmissionsTco2e"],
+    "properties": {
+      "measurements": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["generationMwh"],
+          "properties": { "generationMwh": { "type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$" } }
+        }
+      },
+      "emissionsFactorTco2ePerMwh": { "type": "string", "pattern": "^[0-9]+\\.[0-9]{2}$" },
+      "projectEmissionsTco2e": { "type": "string", "pattern": "^[0-9]+$" }
+    }
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["verdict", "outputs"],
+    "properties": {
+      "verdict": { "type": "string", "enum": ["VALID", "INVALID"] },
+      "outputs": { "type": "object" }
+    },
+    "oneOf": [
+      { "required": ["verdict", "outputs"], "properties": {
+        "verdict": { "const": "VALID" },
+        "outputs": { "type": "object", "additionalProperties": false,
+          "required": ["carbonReducedMgCO2e", "methodology"],
+          "properties": {
+            "carbonReducedMgCO2e": { "type": "string", "pattern": "^(0|[1-9][0-9]*)$" },
+            "methodology": { "type": "object" }
+          }
+        }
+      } },
+      { "required": ["verdict", "outputs"], "properties": {
+        "verdict": { "const": "INVALID" },
+        "outputs": { "type": "object", "maxProperties": 0 }
+      } }
+    ]
+  },
+  "runtime": { "kind": "JSON_WASM_V2", "abiVersion": 2, "export": "compute" }
+}
