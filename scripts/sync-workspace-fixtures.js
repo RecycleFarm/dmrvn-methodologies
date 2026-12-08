@@ -86,15 +86,23 @@ const packages = [
       'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v9',
     ],
   },
+  {
+    identity: { id: 2001, version: 10 },
+    source: 'tumbler/2001-v10',
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v10',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v10',
+    ],
+  },
 ];
 
 const packageFiles = ['manifest.json', 'methodology.wasm', 'vectors.json', 'device-policy.json'];
 
-async function syncWorkspaceFixtures({ repositoryRoot, workspaceRoot, check = false }) {
+async function syncWorkspaceFixtures({ repositoryRoot, workspaceRoot, check = false, packages: selectedPackages = packages }) {
   const root = path.resolve(repositoryRoot);
   const workspace = path.resolve(workspaceRoot || path.dirname(root));
 
-  for (const item of packages) {
+  for (const item of selectedPackages) {
     const sourceDirectory = path.join(root, item.artifactDirectory || 'dist', item.source);
     const manifest = JSON.parse(await fs.readFile(path.join(sourceDirectory, 'manifest.json'), 'utf8'));
     const wasm = await fs.readFile(path.join(sourceDirectory, 'methodology.wasm'));
@@ -137,11 +145,34 @@ async function syncWorkspaceFixtures({ repositoryRoot, workspaceRoot, check = fa
 }
 
 async function main(argv = process.argv.slice(2)) {
-  const unknown = argv.filter(argument => argument !== '--check');
+  let methodology;
+  let workspaceRoot;
+  const filtered = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    const argument = argv[index];
+    if (argument === '--methodology') {
+      methodology = argv[++index];
+      if (!methodology || methodology.startsWith('--')) throw new Error('--methodology requires an ID/version, for example 2001/10');
+      continue;
+    }
+    if (argument === '--workspace-root') {
+      workspaceRoot = argv[++index];
+      if (!workspaceRoot || workspaceRoot.startsWith('--')) throw new Error('--workspace-root requires a directory');
+      continue;
+    }
+    filtered.push(argument);
+  }
+  const unknown = filtered.filter(argument => argument !== '--check');
   if (unknown.length) throw new Error(`Unsupported argument: ${unknown[0]}`);
+  const selectedPackages = methodology
+    ? packages.filter(item => `${item.identity.id}/${item.identity.version}` === methodology)
+    : packages;
+  if (methodology && !selectedPackages.length) throw new Error(`Unknown methodology: ${methodology}`);
   await syncWorkspaceFixtures({
     repositoryRoot: path.resolve(__dirname, '..'),
+    workspaceRoot,
     check: argv.includes('--check'),
+    packages: selectedPackages,
   });
 }
 

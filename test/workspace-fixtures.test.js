@@ -80,6 +80,13 @@ const packages = [
       'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v9',
     ],
   },
+  {
+    source: 'tumbler/2001-v10', identity: { id: 2001, version: 10 },
+    targets: [
+      'recyclefarm-serverless/functions/tests/fixtures/dmrvn-json-abi/tumbler/2001-v10',
+      'recyclefarm-attestor-desktop/tests/fixtures/json-methodologies/tumbler-2001-v10',
+    ],
+  },
 ];
 
 test('syncs exact verified package bytes to serverless and Attestor fixtures and detects later drift', async t => {
@@ -95,12 +102,12 @@ test('syncs exact verified package bytes to serverless and Attestor fixtures and
     const manifest = {
       methodology: item.identity,
       wasmHash: utils.keccak256(wasm),
-      ...(item.identity.id === 2001 && ![7, 8, 9].includes(item.identity.version) ? { devicePolicyHash: '0xpolicy' } : {}),
+      ...(item.identity.id === 2001 && ![7, 8, 9, 10].includes(item.identity.version) ? { devicePolicyHash: '0xpolicy' } : {}),
     };
     await fs.writeFile(path.join(sourceDirectory, 'manifest.json'), JSON.stringify(manifest));
     await fs.writeFile(path.join(sourceDirectory, 'methodology.wasm'), wasm);
     await fs.writeFile(path.join(sourceDirectory, 'vectors.json'), '[]');
-    if (item.identity.id === 2001 && ![7, 8, 9].includes(item.identity.version)) await fs.writeFile(path.join(sourceDirectory, 'device-policy.json'), '{"kind":"test-policy"}');
+    if (item.identity.id === 2001 && ![7, 8, 9, 10].includes(item.identity.version)) await fs.writeFile(path.join(sourceDirectory, 'device-policy.json'), '{"kind":"test-policy"}');
   }
 
   await syncWorkspaceFixtures({ repositoryRoot, workspaceRoot });

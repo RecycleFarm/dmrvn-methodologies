@@ -23,6 +23,30 @@ test('hash uses sorted JSON and rejects ambiguous values', () => {
   assert.equal(hashJson({ b: 2, a: 1 }), hashJson({ a: 1, b: 2 }));
   for (const bad of [undefined, NaN, -0, { n: undefined }, '\ud800']) assert.throws(() => hashJson(bad));
 });
+test('v10 schema removes requestedAmountsMl and exposes verified signed-item vectors', async () => {
+  const v10 = path.join(__dirname, '../methodologies/tumbler/2001-v10');
+  const [definition, policy, vectors] = await Promise.all([
+    fs.readFile(path.join(v10, 'definition.json'), 'utf8').then(JSON.parse),
+    fs.readFile(path.join(v10, 'device-policy.json'), 'utf8').then(JSON.parse),
+    fs.readFile(path.join(v10, 'vectors.json'), 'utf8').then(JSON.parse),
+  ]);
+  assert.equal(definition.methodology.version, 10);
+  assert.deepEqual(definition.inputSchema.required, ['certificateDerBase64', 'items']);
+  assert.equal(Object.hasOwn(definition.inputSchema.properties, 'requestedAmountsMl'), false);
+  assert.deepEqual(policy.models, [{ model: 'RF-ST-FL-002', maxDistance: 200, maxWaterMl: 500 }]);
+  assert(vectors.every(vector => !Object.hasOwn(vector.inputs, 'requestedAmountsMl')));
+  assert.equal(vectors[0].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
+  assert.equal(vectors[0].expectedOutputs.outputs.carbonReducedMgCO2e, '20000');
+  assert.equal(vectors[1].inputs.items[1].payload.distance, 200);
+  assert.equal(vectors[2].inputs.items[1].payload.distance, 199);
+  assert.equal(vectors[2].expectedOutputs.outputs.methodology.verifiedWaterMl, 498);
+  assert.equal(vectors[3].inputs.items[1].payload.distance, 201);
+  assert.equal(vectors[3].expectedOutputs.verdict, 'INVALID');
+  assert.equal(vectors[4].inputs.items[0].model, 'RF-ST-FL-003');
+  assert.equal(vectors[4].expectedOutputs.verdict, 'INVALID');
+  assert.equal(vectors[5].expectedOutputs.verdict, 'INVALID');
+  assert.equal(vectors[6].expectedOutputs.verdict, 'INVALID');
+});
 test('public v3 baseline reproduces the approved manifest and exact WASM bytes', async () => {
   const baseline = path.join(__dirname, '../packages/tumbler-2001-v3');
   const built = await buildPackage(dir, path.join(baseline, 'device-policy.json'));
