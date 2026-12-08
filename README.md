@@ -33,9 +33,9 @@ GitHub 빌드 성공만으로 Registry 승인을 뜻하지 않습니다. README 
 ## 검증된 빌드
 
 <!-- builds:start -->
-검증 시각: 2026-12-01T23:53:25.453Z (UTC)
-소스 커밋: `458b1b6a18547b6f9c5a424045b9b02a8596409e` · Node v22.23.5
-[GitHub Actions 실행 기록](https://github.com/RecycleFarm/dmrvn-methodologies/actions/runs/46773119235)
+검증 시각: 2026-12-08T11:52:57.969Z (UTC)
+소스 커밋: `024f4ef41ff0faae2a428a76df661c71df244b59` · Node v22.23.5
+[GitHub Actions 실행 기록](https://github.com/RecycleFarm/dmrvn-methodologies/actions/runs/48053003302)
 [기계 판독용 catalog.json](builds/catalog.json)
 
 | 방법론 | 활동 | WASM | manifest | 정책 | 빌드 정보 |
