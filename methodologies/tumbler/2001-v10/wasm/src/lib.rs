@@ -45,10 +45,10 @@ fn payload_bytes(payload: &Value, counter: u32) -> Result<Vec<u8>, ()> {
     Ok(bytes)
 }
 
-fn verify_leaf_certificate(cert_der: &[u8], roots: &[String], timestamp: i64) -> Result<Vec<u8>, ()> {
+fn verify_leaf_certificate(cert_der: &[u8], roots: &[String], earliest: i64, latest: i64) -> Result<Vec<u8>, ()> {
     let (_, leaf) = X509Certificate::from_der(cert_der).map_err(|_| ())?;
     let validity = leaf.validity();
-    if timestamp < validity.not_before.timestamp() || timestamp > validity.not_after.timestamp() { return Err(()); }
+    if earliest < validity.not_before.timestamp() || latest > validity.not_after.timestamp() { return Err(()); }
     let leaf_key = &leaf.tbs_certificate.subject_pki.subject_public_key.data;
     let leaf_verifying_key = VerifyingKey::from_sec1_bytes(leaf_key.as_ref()).map_err(|_| ())?;
 
@@ -58,7 +58,7 @@ fn verify_leaf_certificate(cert_der: &[u8], roots: &[String], timestamp: i64) ->
         let (_, root) = X509Certificate::from_der(&root_der).map_err(|_| ())?;
         if leaf.tbs_certificate.issuer != root.tbs_certificate.subject { continue; }
         let root_validity = root.validity();
-        if timestamp < root_validity.not_before.timestamp() || timestamp > root_validity.not_after.timestamp() { continue; }
+        if earliest < root_validity.not_before.timestamp() || latest > root_validity.not_after.timestamp() { continue; }
         if root.tbs_certificate.subject_pki.algorithm.algorithm.to_id_string() != "1.2.840.10045.2.1" { continue; }
         if !root.basic_constraints().map_err(|_| ())?.is_some_and(|extension| extension.value.ca) { continue; }
         if leaf.signature_algorithm.algorithm.to_id_string() != "1.2.840.10045.4.3.2" { continue; }
@@ -89,18 +89,24 @@ fn compute_methodology(input: &Value) -> Result<Value, ()> {
     let items = input.get("items").and_then(Value::as_array)
         .filter(|a| a.len() >= 2 && a.len() <= 100 && a.len() % 2 == 0).ok_or(())?;
     if serde_json::to_vec(input).map_err(|_| ())?.len() > MAX_INPUT_BYTES { return Err(()); }
-    let first_time = timestamp_seconds(items.first().and_then(|i| i.get("payload")).ok_or(())?)?;
-    let public_key = verify_leaf_certificate(&cert_der, &roots, first_time)?;
+    let mut event_timestamps = Vec::with_capacity(items.len());
+    let mut earliest_timestamp = i64::MAX;
+    let mut latest_timestamp = i64::MIN;
+    for item in items {
+        let timestamp = timestamp_seconds(item.get("payload").ok_or(())?)?;
+        earliest_timestamp = earliest_timestamp.min(timestamp);
+        latest_timestamp = latest_timestamp.max(timestamp);
+        event_timestamps.push(timestamp);
+    }
+    let public_key = verify_leaf_certificate(&cert_der, &roots, earliest_timestamp, latest_timestamp)?;
     let verifying_key = VerifyingKey::from_sec1_bytes(&public_key).map_err(|_| ())?;
-    let mut previous_counter = 0_u64;
-    let mut previous_tick = None;
-    let mut previous_time = None;
     let mut total_water_ml = 0_u64;
-    let mut seen = HashSet::new();
+    let mut seen_counters = HashSet::new();
+    let mut seen_timestamp_ticks = HashSet::new();
     let mut model_name: Option<String> = None;
     let cert_hash_raw = Sha256::digest(&cert_der);
 
-    for pair in items.chunks_exact(2) {
+    for (pair_index, pair) in items.chunks_exact(2).enumerate() {
         let model = pair[0].get("model").and_then(Value::as_str).filter(|s| !s.is_empty() && s.is_ascii() && s.len() <= MODEL_BYTES).ok_or(())?;
         if pair.iter().any(|item| item.get("model").and_then(Value::as_str) != Some(model)) { return Err(()); }
         if model_name.as_deref().is_some_and(|previous| previous != model) { return Err(()); }
@@ -108,19 +114,24 @@ fn compute_methodology(input: &Value) -> Result<Value, ()> {
         let model_spec = policy.get("models").and_then(Value::as_array)
             .and_then(|models| models.iter().find(|entry| entry.get("model").and_then(Value::as_str) == Some(model)))
             .ok_or(())?;
-        let max_distance = model_spec.get("maxDistance").and_then(Value::as_u64).filter(|v| *v > 0).ok_or(())?;
+        let conversion_distance = model_spec.get("conversionDistance").and_then(Value::as_u64).filter(|v| *v > 0).ok_or(())?;
+        let max_accepted_distance = model_spec.get("maxAcceptedDistance").and_then(Value::as_u64).filter(|v| *v > 0).ok_or(())?;
+        let conversion_water_ml = model_spec.get("conversionWaterMl").and_then(Value::as_u64).filter(|v| *v > 0).ok_or(())?;
         let max_water_ml = model_spec.get("maxWaterMl").and_then(Value::as_u64).filter(|v| *v > 0).ok_or(())?;
+        let cap_height = model_spec.get("capHeightMm").and_then(Value::as_u64).ok_or(())?;
         let mut distances = Vec::with_capacity(2);
-        for item in pair {
+        for (offset, item) in pair.iter().enumerate() {
             if item.get("certHash").and_then(Value::as_str).map(str::to_ascii_lowercase).as_deref() != Some(cert_hash.as_str()) { return Err(()); }
             let counter = item.get("counter").and_then(Value::as_u64).filter(|v| *v > 0 && *v <= u32::MAX as u64).ok_or(())?;
-            if counter <= previous_counter || (previous_counter > 0 && counter != previous_counter + 1) { return Err(()); }
+            if !seen_counters.insert(counter) { return Err(()); }
             let payload = item.get("payload").ok_or(())?;
             let tick = payload.get("elapsedTick").and_then(Value::as_u64).filter(|v| *v <= u32::MAX as u64).ok_or(())?;
-            if previous_tick.is_some_and(|prev| tick <= prev) { return Err(()); }
-            let timestamp = timestamp_seconds(payload)?;
-            if previous_time.is_some_and(|prev| timestamp <= prev) { return Err(()); }
-            let distance = payload.get("distance").and_then(Value::as_u64).filter(|v| *v <= max_distance).ok_or(())?;
+            let event_timestamp = event_timestamps[pair_index * 2 + offset];
+            if !seen_timestamp_ticks.insert((event_timestamp, tick)) { return Err(()); }
+            let raw_distance = payload.get("distance").and_then(Value::as_u64)
+                .filter(|v| *v <= u16::MAX as u64).ok_or(())?;
+            let distance = raw_distance.saturating_sub(cap_height);
+            if distance > max_accepted_distance { return Err(()); }
             let mut sign_bytes = payload_bytes(payload, counter as u32)?;
             sign_bytes.extend_from_slice(&cert_hash_raw);
             let mut model_bytes = vec![0_u8; MODEL_BYTES];
@@ -128,16 +139,16 @@ fn compute_methodology(input: &Value) -> Result<Value, ()> {
             sign_bytes.extend_from_slice(&model_bytes);
             let signature = Signature::from_der(&b64(item.get("signatureDerBase64").and_then(Value::as_str).ok_or(())?)?).map_err(|_| ())?;
             verifying_key.verify(&sign_bytes, &signature).map_err(|_| ())?;
-            let source_key = format!("{}:{}", cert_hash, counter);
-            if !seen.insert(source_key) { return Err(()); }
-            previous_counter = counter;
-            previous_tick = Some(tick);
-            previous_time = Some(timestamp);
             distances.push(distance);
         }
-        if distances[0] != 0 || distances[1] == 0 { return Err(()); }
-        let scaled = distances[1].checked_mul(max_water_ml).ok_or(())?;
-        let rounded = scaled.checked_add(max_distance / 2).ok_or(())? / max_distance;
+        let measured_distance = match (distances[0] == 0, distances[1] == 0) {
+            (true, false) => distances[1],
+            (false, true) => distances[0],
+            _ => return Err(()),
+        };
+        let effective_distance = measured_distance.min(conversion_distance);
+        let scaled = effective_distance.checked_mul(conversion_water_ml).ok_or(())?;
+        let rounded = scaled.checked_add(conversion_distance / 2).ok_or(())? / conversion_distance;
         let water_ml = rounded.min(max_water_ml);
         if water_ml == 0 { return Err(()); }
         total_water_ml = total_water_ml.checked_add(water_ml).ok_or(())?;

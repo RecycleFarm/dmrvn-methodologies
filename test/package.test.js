@@ -33,15 +33,19 @@ test('v10 schema removes requestedAmountsMl and exposes verified signed-item vec
   assert.equal(definition.methodology.version, 10);
   assert.deepEqual(definition.inputSchema.required, ['certificateDerBase64', 'items']);
   assert.equal(Object.hasOwn(definition.inputSchema.properties, 'requestedAmountsMl'), false);
-  assert.deepEqual(policy.models, [{ model: 'RF-ST-FL-002', maxDistance: 200, maxWaterMl: 500 }]);
+  assert.deepEqual(policy.models, [{ model: 'RF-ST-FL-002', capHeightMm: 37, conversionDistance: 160,
+    maxAcceptedDistance: 200, conversionWaterMl: 500, maxWaterMl: 500 }]);
   assert(vectors.every(vector => !Object.hasOwn(vector.inputs, 'requestedAmountsMl')));
-  assert.equal(vectors[0].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
-  assert.equal(vectors[0].expectedOutputs.outputs.carbonReducedMgCO2e, '20000');
+  assert.equal(vectors[0].expectedOutputs.outputs.methodology.verifiedWaterMl, 393);
+  assert.equal(vectors[0].expectedOutputs.outputs.carbonReducedMgCO2e, '0');
   assert.equal(vectors[1].inputs.items[1].payload.distance, 200);
+  assert.equal(vectors[1].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
   assert.equal(vectors[2].inputs.items[1].payload.distance, 199);
-  assert.equal(vectors[2].expectedOutputs.outputs.methodology.verifiedWaterMl, 498);
+  assert.equal(vectors[2].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
+  assert.equal(vectors[2].expectedOutputs.outputs.carbonReducedMgCO2e, '20000');
   assert.equal(vectors[3].inputs.items[1].payload.distance, 201);
-  assert.equal(vectors[3].expectedOutputs.verdict, 'INVALID');
+  assert.equal(vectors[3].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
+  assert.equal(vectors[3].expectedOutputs.verdict, 'VALID');
   assert.equal(vectors[4].inputs.items[0].model, 'RF-ST-FL-003');
   assert.equal(vectors[4].expectedOutputs.verdict, 'INVALID');
   assert.equal(vectors[5].expectedOutputs.verdict, 'INVALID');

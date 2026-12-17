@@ -17,37 +17,74 @@ DMRVN 노드가 내려받아 실행할 방법론 소스와 검증된 WASM 패키
 | 방법론 | JSON 입력 예 | JSON 출력 예 | 의미 |
 |---|---|---|---|
 | PET 2003/v3 | `{"petBottleCount":3}` | `{"estimated_co2e":{"value":"60","unit":"gCO2e","scale":0}}` | 통합 시험용 계수이며 실제 재활용이나 공식 감축량 증명이 아님 |
-| 텀블러 2001/v7 | 인증서, 요청 수량 및 서명된 기기 이벤트 | `verdict`와 감축량 객체 | 기기 서명과 수량 검증을 포함한 시험용 방법론 |
+| 텀블러 2001/v10 | Evidence `inputs`: 인증서와 서명된 이벤트 배열 (`items`); `requestedAmountsMl` 없음 | `verdict`, `verifiedWaterMl`, 감축량 객체 | 환산 거리 160, 허용 거리 200, 측정 쌍당 물량 상한 500 mL를 WASM 정책에 포함한 시험용 방법론 |
 | 태양광 2004/v2 | 측정 배열, 배출계수, 프로젝트 배출량 | 기준선·프로젝트 배출량·순감축량 객체와 측정 건수 | JSON 입출력 통합 시험용이며 승인된 탄소 방법론이 아님 |
 
 | 샘플 | 입력 | 검증 | 결과 |
 |---|---|---|---|
 | PET 1003 / 2003/v3 | `petBottleCount=3` (1..100000) | JSON Schema 입력 검증: 파트너 신고 입력 | `estimated_co2e=60 gCO2e` |
-| 텀블러 1001 / 2001/v7 | 인증서, 요청 수량 및 서명 기기 이벤트 (`items`) | WASM 기기 서명·수량 검증 + JSON ABI v2 | `verdict` 및 `avoided_pet_co2e` |
+| 텀블러 1001 / 2001/v10 | 인증서와 서명 기기 이벤트 (`items`); `requestedAmountsMl` 없이 `distance`에서 물량 계산 | WASM 인증서·기기 서명·모델·거리 검증 + JSON ABI v2 | `verifiedWaterMl` 및 `carbonReducedMgCO2e` |
 | 태양광 1004 / 2004/v2 | 발전량 측정 2건과 시험용 배출값 | JSON Schema 입력 검증 + JSON ABI v2 | 기준선 `450.1125`, 순감축량 `440.1125` tCO2e 시험 객체 |
 
-PET는 시험용 `count × 20`이며 공식 탄소크레딧 인증이나 실제 폐기·재활용을 증명하지 않습니다. 텀블러의 현재 최신 ACTIVE 버전은 검증된 500 mL당 20 gCO2e를 계산합니다. 이전 방법론 버전의 WASM·manifest·정책 파일은 이미 고정된 Claim을 처리할 수 있도록 보존하지만, 이 요약 및 자동 생성 카탈로그에는 방법론별 최신 ACTIVE 버전 하나만 표시합니다.
+v10 입력 예시 (서명과 인증서는 설명을 위해 축약):
+
+```json
+{
+  "certificateDerBase64": "<X.509 DER certificate Base64>",
+  "items": [
+    {
+      "certHash": "<certificate DER SHA-256 hex>",
+      "counter": 410000,
+      "model": "RF-ST-FL-002",
+      "payload": { "timeStamp": "ea07040f0b3100", "elapsedTick": 410000, "distance": 0 },
+      "signatureDerBase64": "<device signature DER Base64>"
+    },
+    {
+      "certHash": "<same certificate hash>",
+      "counter": 410001,
+      "model": "RF-ST-FL-002",
+      "payload": { "timeStamp": "ea07040f0b3101", "elapsedTick": 410001, "distance": 80 },
+      "signatureDerBase64": "<device signature DER Base64>"
+    },
+    {
+      "certHash": "<same certificate hash>",
+      "counter": 410002,
+      "model": "RF-ST-FL-002",
+      "payload": { "timeStamp": "ea07040f0b3102", "elapsedTick": 410002, "distance": 0 },
+      "signatureDerBase64": "<device signature DER Base64>"
+    },
+    {
+      "certHash": "<same certificate hash>",
+      "counter": 410003,
+      "model": "RF-ST-FL-002",
+      "payload": { "timeStamp": "ea07040f0b3103", "elapsedTick": 410003, "distance": 120 },
+      "signatureDerBase64": "<device signature DER Base64>"
+    }
+  ]
+}
+```
+
+위 값은 형식 설명용이며 실제 유효 서명이 아닙니다. v10은 각 원본 `distance`에서 뚜껑 높이 37 mm를 빼고 음수는 0으로 처리한 보정거리로 검증·환산합니다. 보정거리 200 mm까지 허용하고, 160 mm를 500 mL로 환산하며 측정 쌍당 최대 500 mL입니다. 한 쌍은 입력 순서와 무관하게 보정거리 0인 기준 이벤트와 양수인 측정 이벤트 하나로 구성됩니다. 위 거리 80과 120은 보정 후 43 mm와 83 mm이므로 합계 `verifiedWaterMl=393`, 감축량 `0 mgCO2e`입니다. counter와 `(timeStamp, elapsedTick)`은 증가 순서를 요구하지 않고 중복만 거부합니다. 인증서는 모든 이벤트 timestamp를 포함하는 유효기간이어야 합니다. 텀블러 v10의 `device-policy.json`은 WASM에 포함되며 해당 정책 변경은 `wasmHash`에 반영됩니다. 계수는 시험용이며 공식 탄소크레딧 인증이나 실제 텀블러 사용을 증명하지 않습니다. PET도 시험용 `count × 20`으로 실제 폐기·재활용을 증명하지 않습니다. v10 입력에는 `requestedAmountsMl`이 없고, v9 이전 패키지는 기존 Claim 호환성을 위해 보존합니다. 요약 및 자동 생성 카탈로그에는 방법론별 최신 ACTIVE 버전 하나만 표시합니다.
 
 GitHub 빌드 성공만으로 Registry 승인을 뜻하지 않습니다. README 선택 목록은 Firestore `ACTIVE` Registry 확인에 맞춰 갱신해야 합니다. 새 요청은 활동의 기본 포인터를 따르며, 이미 만들어진 Claim은 **Claim에 고정된 버전·hash**를 사용합니다. 최신 ACTIVE 버전과 현재 기본 포인터는 서로 다를 수 있습니다.
 
 ## 검증된 빌드
 
 <!-- builds:start -->
-검증 시각: 2026-12-08T11:52:57.969Z (UTC)
-소스 커밋: `024f4ef41ff0faae2a428a76df661c71df244b59` · Node v22.23.5
-[GitHub Actions 실행 기록](https://github.com/RecycleFarm/dmrvn-methodologies/actions/runs/48053003302)
+검증 시각: 2026-12-17T08:19:23Z (UTC)
+소스 커밋: `e111c79f108740f1613dfc2c6ee5ac9a5ad44332` · Node v22.22.3
 [기계 판독용 catalog.json](builds/catalog.json)
 
 | 방법론 | 활동 | WASM | manifest | 정책 | 빌드 정보 |
 |---|---|---|---|---|---|
-| 2001/v9 | 1001 | [408591 bytes](builds/tumbler/2001-v9/methodology.wasm) | [JSON](builds/tumbler/2001-v9/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 3 vectors](builds/tumbler/2001-v9/build-info.json) |
+| 2001/v10 | 1001 | [411504 bytes](builds/tumbler/2001-v10/methodology.wasm) | [JSON](builds/tumbler/2001-v10/manifest.json) | Embedded in WASM (`wasmHash`-bound) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 7 vectors](builds/tumbler/2001-v10/build-info.json) |
 | 2003/v3 | 1003 | [89544 bytes](builds/pet/2003-v3/methodology.wasm) | [JSON](builds/pet/2003-v3/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/pet/2003-v3/build-info.json) |
 | 2004/v2 | 1004 | [108215 bytes](builds/solar/2004-v2/methodology.wasm) | [JSON](builds/solar/2004-v2/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/solar/2004-v2/build-info.json) |
 
-### 2001/v9
+### 2001/v10
 
-- wasmHash: `0xde6865dd2698673fa6c5bdbf7e661b1e8d60ef95f984d9a2286494addcea53b6`
-- methodologyHash: `0x3dc8ef56106e8344f2e9ef66a3e07820cc87bdcc19ffae5f4ebc7b397fcf4c14`
+- wasmHash: `0xa54ae138b23993365e589bec9132d09bd6beb6c8be06d8412faff475cebfb3da`
+- methodologyHash: `0x182e13274150a3657fb9bce4bc949dd4178de75bf3fbca41895045611539c380`
 
 ### 2003/v3
 
