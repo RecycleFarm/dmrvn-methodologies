@@ -6,7 +6,7 @@
   "target": "wasm32-unknown-unknown",
   "crateDirectory": "wasm",
   "abiVersion": 2,
-  "methodologyHash": "0x182e13274150a3657fb9bce4bc949dd4178de75bf3fbca41895045611539c380",
-  "wasmHash": "0xa54ae138b23993365e589bec9132d09bd6beb6c8be06d8412faff475cebfb3da",
+  "methodologyHash": "0x49bb0ad4db1edfdfd51967d0bd3ec0049c8b9f13cf6a739f6eb2819776c41650",
+  "wasmHash": "0xed721b1588d23d6f86af5a2274debbca80bab7ba3d3af9af9ccf2cdf19e02b89",
   "vectors": 7
 }

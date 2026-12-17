@@ -71,20 +71,21 @@ GitHub 빌드 성공만으로 Registry 승인을 뜻하지 않습니다. README 
 ## 검증된 빌드
 
 <!-- builds:start -->
-검증 시각: 2026-12-17T08:19:23Z (UTC)
-소스 커밋: `9e65814` · Node v22.22.3
+검증 시각: 2026-12-17T08:28:21.618Z (UTC)
+소스 커밋: `18bd8f43f8d1672c48ebb4fe72b07dcd7185c1a4` · Node v22.23.5
+[GitHub Actions 실행 기록](https://github.com/RecycleFarm/dmrvn-methodologies/actions/runs/50009252828)
 [기계 판독용 catalog.json](builds/catalog.json)
 
 | 방법론 | 활동 | WASM | manifest | 정책 | 빌드 정보 |
 |---|---|---|---|---|---|
-| 2001/v10 | 1001 | [411504 bytes](builds/tumbler/2001-v10/methodology.wasm) | [JSON](builds/tumbler/2001-v10/manifest.json) | Embedded in WASM (`wasmHash`-bound) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 7 vectors](builds/tumbler/2001-v10/build-info.json) |
+| 2001/v10 | 1001 | [411504 bytes](builds/tumbler/2001-v10/methodology.wasm) | [JSON](builds/tumbler/2001-v10/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 7 vectors](builds/tumbler/2001-v10/build-info.json) |
 | 2003/v3 | 1003 | [89544 bytes](builds/pet/2003-v3/methodology.wasm) | [JSON](builds/pet/2003-v3/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/pet/2003-v3/build-info.json) |
 | 2004/v2 | 1004 | [108215 bytes](builds/solar/2004-v2/methodology.wasm) | [JSON](builds/solar/2004-v2/manifest.json) | Not required (declared inputs) | [rustc rustc 1.85.1 (4eb161250 2025-03-15), 2 vectors](builds/solar/2004-v2/build-info.json) |
 
 ### 2001/v10
 
-- wasmHash: `0xa54ae138b23993365e589bec9132d09bd6beb6c8be06d8412faff475cebfb3da`
-- methodologyHash: `0x182e13274150a3657fb9bce4bc949dd4178de75bf3fbca41895045611539c380`
+- wasmHash: `0xed721b1588d23d6f86af5a2274debbca80bab7ba3d3af9af9ccf2cdf19e02b89`
+- methodologyHash: `0x49bb0ad4db1edfdfd51967d0bd3ec0049c8b9f13cf6a739f6eb2819776c41650`
 
 ### 2003/v3
 
