@@ -72,7 +72,7 @@ GitHub 빌드 성공만으로 Registry 승인을 뜻하지 않습니다. README 
 
 <!-- builds:start -->
 검증 시각: 2026-12-17T08:19:23Z (UTC)
-소스 커밋: `e111c79f108740f1613dfc2c6ee5ac9a5ad44332` · Node v22.22.3
+소스 커밋: `9e65814` · Node v22.22.3
 [기계 판독용 catalog.json](builds/catalog.json)
 
 | 방법론 | 활동 | WASM | manifest | 정책 | 빌드 정보 |
