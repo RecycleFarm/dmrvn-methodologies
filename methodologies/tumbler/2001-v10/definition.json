@@ -30,7 +30,7 @@
       ]
     }]
   },
-  "coefficientNotice": "Integration test only: 20 gCO2e per 500 mL PET bottle equivalent. Not a certified carbon-credit factor.",
+  "coefficientNotice": "Legacy Tumbler MRV coefficient: 0.1 gCO2e per mL of estimated consumption. Not a certified carbon-credit factor.",
   "inputSchema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",

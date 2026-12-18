@@ -37,12 +37,12 @@ test('v10 schema removes requestedAmountsMl and exposes verified signed-item vec
     maxAcceptedDistance: 200, conversionWaterMl: 500, maxWaterMl: 500 }]);
   assert(vectors.every(vector => !Object.hasOwn(vector.inputs, 'requestedAmountsMl')));
   assert.equal(vectors[0].expectedOutputs.outputs.methodology.verifiedWaterMl, 393);
-  assert.equal(vectors[0].expectedOutputs.outputs.carbonReducedMgCO2e, '0');
+  assert.equal(vectors[0].expectedOutputs.outputs.carbonReducedMgCO2e, '39300');
   assert.equal(vectors[1].inputs.items[1].payload.distance, 200);
   assert.equal(vectors[1].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
   assert.equal(vectors[2].inputs.items[1].payload.distance, 199);
   assert.equal(vectors[2].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
-  assert.equal(vectors[2].expectedOutputs.outputs.carbonReducedMgCO2e, '20000');
+  assert.equal(vectors[2].expectedOutputs.outputs.carbonReducedMgCO2e, '50000');
   assert.equal(vectors[3].inputs.items[1].payload.distance, 201);
   assert.equal(vectors[3].expectedOutputs.outputs.methodology.verifiedWaterMl, 500);
   assert.equal(vectors[3].expectedOutputs.verdict, 'VALID');

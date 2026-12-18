@@ -52,7 +52,7 @@
     "expectedOutputs": {
       "verdict": "VALID",
       "outputs": {
-        "carbonReducedMgCO2e": "0",
+        "carbonReducedMgCO2e": "39300",
         "methodology": {
           "verifiedWaterMl": 393
         }
@@ -90,7 +90,7 @@
     "expectedOutputs": {
       "verdict": "VALID",
       "outputs": {
-        "carbonReducedMgCO2e": "20000",
+        "carbonReducedMgCO2e": "50000",
         "methodology": {
           "verifiedWaterMl": 500
         }
@@ -128,7 +128,7 @@
     "expectedOutputs": {
       "verdict": "VALID",
       "outputs": {
-        "carbonReducedMgCO2e": "20000",
+        "carbonReducedMgCO2e": "50000",
         "methodology": {
           "verifiedWaterMl": 500
         }
@@ -166,7 +166,7 @@
     "expectedOutputs": {
       "verdict": "VALID",
       "outputs": {
-        "carbonReducedMgCO2e": "20000",
+        "carbonReducedMgCO2e": "50000",
         "methodology": {
           "verifiedWaterMl": 500
         }
